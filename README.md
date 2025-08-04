@@ -62,6 +62,10 @@ pip install protobuf
   model = AutoModel.from_pretrained("private/model", token=access_token)
   ```
 
+When launching training or inference, provide the same token (or any other LLM
+API key) using the `--llm_api_key` flag so the model can be downloaded through
+the API.
+
 
 
 
@@ -80,12 +84,17 @@ python -m src.dataset.preprocess.webqsp
 python -m src.dataset.webqsp
 ```
 
+The `persian_wikidata` dataset is retrieved directly from the Wikidata API and
+does not require preprocessing.
+
 ## Training
 Replace path to the llm checkpoints in the `src/model/__init__.py`, then run
 
 ### 1) Inference-Only LLM
 ```
 python inference.py --dataset scene_graphs --model_name inference_llm --llm_model_name 7b_chat
+# Example using the Persian Wikidata dataset
+python inference.py --dataset persian_wikidata --model_name inference_llm --llm_model_name 7b_chat --llm_api_key YOUR_KEY
 ```
 ### 2) Frozen LLM + Prompt Tuning
 ```
