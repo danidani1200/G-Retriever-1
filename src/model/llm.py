@@ -32,7 +32,12 @@ class LLM(torch.nn.Module):
             "device_map": "auto",
             "revision": "main",
         }
-        self.tokenizer = AutoTokenizer.from_pretrained(args.llm_model_path, use_fast=False, revision=kwargs["revision"])
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            args.llm_model_path,
+            use_fast=False,
+            revision=kwargs["revision"],
+            token=args.llm_api_key,
+        )
         self.tokenizer.pad_token_id = 0
         self.tokenizer.padding_side = 'left'
 
@@ -40,6 +45,7 @@ class LLM(torch.nn.Module):
             args.llm_model_path,
             torch_dtype=torch.float16,
             low_cpu_mem_usage=True,
+            token=args.llm_api_key,
             **kwargs
         )
 
